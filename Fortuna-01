@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORTUNA FILM | We make shit.</title>
+    <meta name="description" content="Elite Creative Agency & Director Portfolio. Neo-Brutalist High Fashion.">
+    
+    <!-- Google Fonts: Syne (Variable for headings) & Manrope (Clean geometric body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+
+    <!-- CSS System Architecture -->
+    <style>
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           SYSTEM VARIABLES & COLOR TELEMETRY
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        :root {
+            /* Core Colors */
+            --color-bg: #323232;
+            --color-primary: #FC6F20;
+            --color-accent: #FEE8D0;
+
+            /* OKLCH Layered Mechanics (Adjusted L value on text to strictly meet 4.5:1 contrast against dark bg) */
+            --color-surface: color-mix(in oklch, var(--color-bg) 95%, var(--color-primary) 5%);
+            --color-surface-2: color-mix(in oklch, var(--color-bg) 90%, var(--color-primary) 10%);
+            --color-border: oklch(from var(--color-primary) l c h / 0.15);
+            /* Creating an accessible light text derivative from the primary hue */
+            --color-text: oklch(from var(--color-primary) 0.92 0.02 h);
+            --color-text-muted: oklch(from var(--color-primary) 0.75 0.05 h);
+            --color-invert-bg: var(--color-primary);
+            --color-invert-text: var(--color-bg);
+
+            /* Fluid Spatial Micro-Scale */
+            --text-xs: clamp(0.7rem, 0.65rem + 0.25vw, 0.85rem);
+            --text-sm: clamp(0.85rem, 0.78rem + 0.35vw, 1rem);
+            --text-base: clamp(1rem, 0.92rem + 0.3vw, 1.15rem);
+            --text-lg: clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem);
+            --text-xl: clamp(1.6rem, 1.3rem + 1.25vw, 2.4rem);
+            --text-2xl: clamp(2.2rem, 1.5rem + 3vw, 4.2rem);
+            --text-hero: clamp(3.5rem, 1rem + 9vw, 11rem);
+
+            /* Structural Spacing */
+            --space-sm: clamp(1rem, 2vw, 2rem);
+            --space-md: clamp(2rem, 4vw, 4rem);
+            --space-lg: clamp(4rem, 8vw, 8rem);
+            --space-xl: clamp(6rem, 12vw, 12rem);
+
+            /* Geometric Radii Matrix */
+            --radius-outer: 24px;
+            --radius-padding: 8px;
+            --radius-inner: calc(var(--radius-outer) - var(--radius-padding)); /* Mathematical nested accuracy */
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           RESET & GLOBAL KINETICS
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Prevent manual scroll hijacking conflicts with Lenis */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .lenis.lenis-scrolling iframe { pointer-events: none; }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 500;
+            line-height: 1.4;
+            overflow-x: hidden;
+            width: 100%;
+            cursor: none; /* Custom cursor implementation */
+            transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Typography Directives */
+        h1, h2, h3, h4, h5, h6, .display-text {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+        }
+
+        .text-hero { font-size: var(--text-hero); letter-spacing: -0.04em; }
+        .text-2xl { font-size: var(--text-2xl); }
+        .text-xl { font-size: var(--text-xl); }
+        .text-lg { font-size: var(--text-lg); }
+        .text-base { font-size: var(--text-base); }
+        .text-sm { font-size: var(--text-sm); }
+        .text-xs { font-size: var(--text-xs); }
+        
+        .color-primary { color: var(--color-primary); }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           POST-PROCESSING & MICRO-INTERACTIONS
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        /* WebGL/SVG Noise Grain Emulation */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.25;
+            mix-blend-mode: overlay;
+        }
+
+        /* Magnetic Micro-Cursor */
+        .cursor-dot {
+            position: fixed;
+            top: 0; left: 0;
+            width: 8px; height: 8px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10000;
+            will-change: transform;
+        }
+
+        .cursor-ring {
+            position: fixed;
+            top: 0; left: 0;
+            width: 40px; height: 40px;
+            border: 1px solid var(--color-primary);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            will-change: transform, width, height;
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+        }
+
+        .cursor-ring.active {
+            width: 80px; height: 80px;
+            background-color: oklch(from var(--color-primary) l c h / 0.1);
+            backdrop-filter: blur(2px);
+        }
+
+        /* Layout Primitives */
+        .container {
+            width: 100%;
+            max-width: 100vw;
+            padding: 0 var(--space-sm);
+        }
+
+        section {
+            padding: var(--space-xl) 0;
+            position: relative;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           SPECIFIC ARCHITECTURAL BLOCKS
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        
+        /* Nav */
+        header.nav-matrix {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: var(--space-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: difference;
+            color: #fff; /* Forced white for difference blend */
+        }
+
+        .logo svg {
+            height: 32px; width: auto;
+            display: block;
+        }
+
+        .magnetic-btn {
+            display: inline-flex;
+            align-items: center; justify-content: center;
+            padding: 1rem 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            background: transparent;
+            color: currentColor;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: var(--text-sm);
+            cursor: none;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.4s ease;
+        }
+        
+        .magnetic-btn:hover { border-color: #fff; }
+
+        /* Hero */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding-bottom: var(--space-md);
+        }
+
+        .hero-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .hero-row span { display: inline-block; }
+
+        .hero-tagline {
+            font-size: var(--text-xl);
+            color: var(--color-primary);
+            text-align: right;
+            margin-top: auto;
+            max-width: 400px;
+        }
+
+        /* Manifesto */
+        .manifesto-section {
+            display: flex;
+            justify-content: flex-start; /* Asymmetric whitespace */
+            padding-right: 20vw;
+        }
+
+        .prose-block {
+            max-width: 65ch;
+            font-size: var(--text-lg);
+            font-weight: 500;
+            color: var(--color-text-muted);
+            letter-spacing: -0.01em;
+        }
+        .prose-block strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        /* Immersive Gallery (Horizontal Scroll) */
+        .gallery-wrapper {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            background: var(--color-surface);
+        }
+
+        .gallery-track {
+            display: flex;
+            height: 100%;
+            width: fit-content;
+            padding: var(--space-lg) var(--space-sm);
+            gap: var(--space-md);
+        }
+
+        .gallery-item {
+            width: 60vw;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            /* Clip-path mask prepared for JS reveal */
+            clip-path: inset(0 100% 0 0); 
+        }
+
+        .gallery-item[data-ready="true"] { clip-path: inset(0 0% 0 0); transition: clip-path 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        .gallery-img-inner {
+            position: absolute;
+            top: -10%; left: -10%; width: 120%; height: 120%;
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+            filter: grayscale(100%) contrast(1.2);
+            transition: filter 0.8s ease;
+        }
+        
+        .gallery-item:hover .gallery-img-inner { filter: grayscale(0%) contrast(1.1); }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 2rem; left: 2rem;
+            color: var(--color-accent);
+            font-family: 'Syne';
+            font-size: var(--text-2xl);
+            z-index: 2;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            mix-blend-mode: difference;
+        }
+
+        /* Bento Ledger */
+        .bento-section { background-color: var(--color-bg); }
+
+        .bento-header { margin-bottom: var(--space-md); }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1rem;
+            width: 100%;
+        }
+
+        /* Asymmetric placements */
+        .bento-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-outer);
+            padding: var(--radius-padding);
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            min-height: 40vh;
+            display: flex;
+            flex-direction: column;
+            cursor: none;
+        }
+
+        .card-inner {
+            background: var(--color-surface-2);
+            border-radius: var(--radius-inner); /* Strict mathematical inner radius */
+            flex-grow: 1;
+            padding: var(--space-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform: translateZ(30px); /* Cinematic 3D depth */
+            transition: transform 0.1s linear;
+            pointer-events: none;
+        }
+
+        .bento-card:nth-child(1) { grid-column: span 8; grid-row: span 2; }
+        .bento-card:nth-child(2) { grid-column: span 4; }
+        .bento-card:nth-child(3) { grid-column: span 4; }
+        .bento-card:nth-child(4) { grid-column: span 12; min-height: 30vh; }
+
+        @media (max-width: 1024px) {
+            .bento-card:nth-child(1), .bento-card:nth-child(2), .bento-card:nth-child(3), .bento-card:nth-child(4) { grid-column: span 12; grid-row: span 1; }
+        }
+
+        .card-num { font-family: 'Syne'; font-size: var(--text-sm); color: var(--color-primary); }
+        .card-title { font-size: var(--text-xl); font-family: 'Syne'; text-transform: uppercase; line-height: 1; margin-top: auto; }
+
+        /* The Process Timeline */
+        .process-section {
+            padding: var(--space-xl) 0;
+            position: relative;
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* Dynamic Class applied by JS */
+        body.theme-invert {
+            background-color: var(--color-invert-bg);
+            color: var(--color-invert-text);
+        }
+        body.theme-invert .bento-card { border-color: rgba(0,0,0,0.1); background: rgba(0,0,0,0.05); }
+        body.theme-invert .card-inner { background: transparent; }
+
+        .process-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .process-item {
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid currentColor;
+            display: flex;
+            align-items: baseline;
+            gap: 2rem;
+            opacity: 0.3;
+            transition: opacity 0.6s ease;
+        }
+
+        .process-item.active { opacity: 1; }
+        .process-index { font-family: 'Syne'; font-weight: 800; font-size: var(--text-lg); }
+        .process-content h3 { font-size: var(--text-2xl); margin-bottom: 0.5rem; }
+        .process-content p { font-size: var(--text-base); max-width: 50ch; }
+
+        /* Footer Core */
+        .footer-core {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .huge-cta {
+            font-size: var(--text-hero);
+            color: transparent;
+            -webkit-text-stroke: 1px var(--color-text);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .huge-cta:hover {
+            color: var(--color-primary);
+            -webkit-text-stroke: 1px transparent;
+            transform: scale(1.05);
+            font-variation-settings: "wght" 800;
+        }
+
+        .footer-meta {
+            position: absolute;
+            bottom: var(--space-sm);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 var(--space-sm);
+            font-size: var(--text-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Accessibility: Reduce motion */
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+            .gallery-wrapper { height: auto; overflow: visible; }
+            .gallery-track { flex-direction: column; width: 100%; }
+            .gallery-item { width: 100%; height: 50vh; clip-path: none !important; }
+            .cursor-dot, .cursor-ring { display: none; }
+            body { cursor: auto; }
+            .magnetic-btn { cursor: pointer; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- WebGL-esque Noise Overlay (SVG Filter) -->
+    <svg id="noise" class="noise-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <filter id="noiseFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+    </svg>
+
+    <!-- Custom Micro-Cursor -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- Semantic Navigation -->
+    <header class="nav-matrix">
+        <div class="logo">
+            <!-- Bespoke Geometric Monolithic SVG Logo -->
+            <svg viewBox="0 0 120 120" fill="currentColor" aria-label="Fortuna Film Logo">
+                <path d="M10,10 L110,10 L110,35 L40,35 L40,55 L90,55 L90,80 L40,80 L40,110 L10,110 Z" />
+                <polygon points="80,110 110,110 110,80" />
+            </svg>
+        </div>
+        <button class="magnetic-btn magnetic-target" aria-label="Open Menu">Initiate</button>
+    </header>
+
+    <!-- Core Scroll Wrapper -->
+    <main id="smooth-wrapper">
+
+        <!-- Kinetic Hero -->
+        <section class="hero-section container" id="hero">
+            <div class="hero-row">
+                <h1 class="display-text text-hero kinetic-text split-target">FORTUNA</h1>
+            </div>
+            <div class="hero-row" style="justify-content: flex-end;">
+                <h1 class="display-text text-hero kinetic-text split-target">FILM.</h1>
+            </div>
+            <div class="hero-tagline split-target">WE MAKE SHIT. NOT CONTENT.</div>
+        </section>
+
+        <!-- The Manifesto -->
+        <section class="manifesto-section container">
+            <p class="prose-block">
+                Forget the metrics. Burn the blueprints. We are an elite coalition of directors, interaction architects, and visual rebels crafting <strong>visceral optical trauma</strong> for brands brave enough to step into the dark. If you want safe, hire a template. If you want a revolution, keep scrolling.
+            </p>
+        </section>
+
+        <!-- Immersive Gallery (Horizontal Parallax) -->
+        <section class="gallery-wrapper" id="gallery">
+            <div class="gallery-track">
+                <!-- High-fidelity cinematic placeholders -->
+                <div class="gallery-item">
+                    <div class="gallery-img-inner" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=2000&auto=format&fit=crop');"></div>
+                    <div class="gallery-caption">I. THE DESCENT</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-inner" style="background-image: url('https://images.unsplash.com/photo-1604928141064-207cea6f5722?q=80&w=2000&auto=format&fit=crop');"></div>
+                    <div class="gallery-caption">II. NEON BLOOD</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-inner" style="background-image: url('https://images.unsplash.com/photo-1504333638930-c8787321fee0?q=80&w=2000&auto=format&fit=crop');"></div>
+                    <div class="gallery-caption">III. SYNTHESIS</div>
+                </div>
+                <div class="gallery-item" style="width: 30vw; display: flex; align-items:center; justify-content:center;">
+                    <h2 class="display-text text-2xl color-primary">VIEW<br>ARCHIVE</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Ledger (Asymmetrical Matrix) -->
+        <section class="bento-section container" id="bento">
+            <h2 class="display-text text-xl bento-header split-target">CAPABILITIES.</h2>
+            <div class="bento-grid">
+                <article class="bento-card tilt-card">
+                    <div class="card-inner">
+                        <span class="card-num">01 //</span>
+                        <h3 class="card-title">RAW FICTION <br>& DIRECTING</h3>
+                    </div>
+                </article>
+                <article class="bento-card tilt-card">
+                    <div class="card-inner">
+                        <span class="card-num">02 //</span>
+                        <h3 class="card-title">OPTICAL <br>VFX</h3>
+                    </div>
+                </article>
+                <article class="bento-card tilt-card">
+                    <div class="card-inner">
+                        <span class="card-num">03 //</span>
+                        <h3 class="card-title">SONIC <br>ASSAULT</h3>
+                    </div>
+                </article>
+                <article class="bento-card tilt-card">
+                    <div class="card-inner">
+                        <span class="card-num">04 //</span>
+                        <h3 class="card-title">BRANDED ANARCHY (AGENCY RECORD)</h3>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- The Process (Color Morphing Timeline) -->
+        <section class="process-section container" id="process">
+            <ul class="process-list">
+                <li class="process-item trigger-step">
+                    <span class="process-index">I.</span>
+                    <div class="process-content">
+                        <h3 class="display-text">IGNITION</h3>
+                        <p>We strip the brand down to its skeleton. No assumptions, no legacy armor. Just raw truth.</p>
+                    </div>
+                </li>
+                <li class="process-item trigger-step">
+                    <span class="process-index">II.</span>
+                    <div class="process-content">
+                        <h3 class="display-text">CHAOS</h3>
+                        <p>Ideation via destruction. We break traditional frameworks to discover anomalies worth pursuing.</p>
+                    </div>
+                </li>
+                <li class="process-item trigger-step">
+                    <span class="process-index">III.</span>
+                    <div class="process-content">
+                        <h3 class="display-text">THE DROP</h3>
+                        <p>Execution with militant precision. We deploy the art into the wild and watch the culture react.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Footer / Contact -->
+        <footer class="footer-core">
+            <a href="mailto:bleed@fortunafilm.com" class="display-text huge-cta magnetic-target">READY TO BLEED?</a>
+            <div class="footer-meta">
+                <span>© 2026 FORTUNA FILM LTD.</span>
+                <span>TOKYO — LA — LONDON</span>
+                <span>FWD THINKING ONLY.</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- CDN Dependencies: Lenis & GSAP -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Execution Paradigms & Interactive Logic -->
+    <script>
+        // Check for reduced motion preference
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Initialize Lenis (Inertial Luxury Smooth Scrolling)
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // High-end cubic-bezier equivalent
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        if (!prefersReducedMotion) {
+            requestAnimationFrame(raf);
+        }
+
+        // Connect GSAP to Lenis
+        gsap.registerPlugin(ScrollTrigger);
+        
+        if (!prefersReducedMotion) {
+            gsap.ticker.add((time)=>{ lenis.raf(time * 1000) });
+            gsap.ticker.lagSmoothing(0);
+        }
+
+        // 2. Custom Cursor & Magnetism
+        if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorRing = document.querySelector('.cursor-ring');
+            const magnetics = document.querySelectorAll('.magnetic-target');
+            
+            let mouse = { x: 0, y: 0 };
+            let dotPos = { x: 0, y: 0 };
+            let ringPos = { x: 0, y: 0 };
+            let isHoveringMagnetic = false;
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+
+            // Lerp interpolation for fluid physics
+            const lerp = (start, end, factor) => start + (end - start) * factor;
+
+            const renderCursor = () => {
+                // Dot follows closely
+                dotPos.x = lerp(dotPos.x, mouse.x, 0.2);
+                dotPos.y = lerp(dotPos.y, mouse.y, 0.2);
+                
+                // Ring follows with slight delay
+                ringPos.x = lerp(ringPos.x, mouse.x, 0.1);
+                ringPos.y = lerp(ringPos.y, mouse.y, 0.1);
+
+                cursorDot.style.transform = `translate3d(${dotPos.x}px, ${dotPos.y}px, 0) translate(-50%, -50%)`;
+                cursorRing.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0) translate(-50%, -50%)`;
+
+                requestAnimationFrame(renderCursor);
+            };
+            requestAnimationFrame(renderCursor);
+
+            // Magnetic Logic mapping within 60px radius
+            magnetics.forEach(mag => {
+                mag.addEventListener('mousemove', (e) => {
+                    const rect = mag.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+                    
+                    const distX = e.clientX - centerX;
+                    const distY = e.clientY - centerY;
+                    
+                    // Pull element to cursor (constrained)
+                    gsap.to(mag, {
+                        x: distX * 0.4,
+                        y: distY * 0.4,
+                        duration: 0.4,
+                        ease: "power2.out"
+                    });
+
+                    cursorRing.classList.add('active');
+                });
+
+                mag.addEventListener('mouseleave', () => {
+                    gsap.to(mag, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.3)" });
+                    cursorRing.classList.remove('active');
+                });
+            });
+        }
+
+        // 3. Text Splitting & Reveal Animations
+        if (!prefersReducedMotion) {
+            // Vanilla implementation of split text for stagger reveals
+            document.querySelectorAll('.split-target').forEach(el => {
+                const text = el.innerText;
+                el.innerHTML = text.split(' ').map(word => {
+                    return `<span style="display:inline-block; overflow:hidden;"><span class="word-inner" style="display:inline-block; transform:translateY(105%); transform-origin: top left; opacity:0;">${word}&nbsp;</span></span>`;
+                }).join('');
+            });
+
+            // Hero stagger entry
+            gsap.to('#hero .word-inner', {
+                y: '0%',
+                opacity: 1,
+                stagger: 0.05,
+                duration: 1.2,
+                ease: 'power4.out',
+                delay: 0.2
+            });
+
+            // General scroll reveals
+            document.querySelectorAll('section:not(#hero) .split-target').forEach(target => {
+                gsap.to(target.querySelectorAll('.word-inner'), {
+                    scrollTrigger: {
+                        trigger: target,
+                        start: "top 85%",
+                    },
+                    y: '0%',
+                    opacity: 1,
+                    stagger: 0.03,
+                    duration: 1,
+                    ease: 'power3.out'
+                });
+            });
+        }
+
+        // 4. Kinetic Typography based on Scroll Delta (Font Variable Manipulation)
+        if (!prefersReducedMotion) {
+            const kineticTexts = document.querySelectorAll('.kinetic-text');
+            lenis.on('scroll', (e) => {
+                const velocity = e.velocity;
+                // Clamp and map velocity to font-weight (400-800) and minor skew
+                const weight = Math.min(Math.max(800 - Math.abs(velocity * 15), 400), 800);
+                const skew = Math.min(Math.max(velocity * 1.5, -15), 15);
+                
+                kineticTexts.forEach(txt => {
+                    txt.style.fontVariationSettings = `"wght" ${weight}`;
+                    txt.style.transform = `skewY(${skew}deg)`;
+                });
+            });
+        }
+
+        // 5. Immersive Gallery: Horizontal Scroll Hijack & Parallax
+        if (!prefersReducedMotion && window.innerWidth > 768) {
+            const galleryTrack = document.querySelector('.gallery-track');
+            const galleryItems = gsap.utils.toArray('.gallery-item');
+            
+            // Calculate total scroll distance
+            let scrollWidth = galleryTrack.scrollWidth - window.innerWidth;
+
+            let scrollTween = gsap.to(galleryTrack, {
+                x: () => -scrollWidth + "px",
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".gallery-wrapper",
+                    pin: true,
+                    scrub: 1,
+                    start: "center center",
+                    end: () => "+=" + scrollWidth,
+                    invalidateOnRefresh: true
+                }
+            });
+
+            // Inner image parallax mapping
+            galleryItems.forEach((item, i) => {
+                const img = item.querySelector('.gallery-img-inner');
+                gsap.to(img, {
+                    x: "20%",
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: item,
+                        containerAnimation: scrollTween,
+                        start: "left right",
+                        end: "right left",
+                        scrub: true
+                    }
+                });
+
+                // SVG Clip-path mask reveal on entry
+                ScrollTrigger.create({
+                    trigger: item,
+                    containerAnimation: scrollTween,
+                    start: "left 80%",
+                    onEnter: () => item.setAttribute("data-ready", "true")
+                });
+            });
+            
+            // Force first item mask reveal immediately if visible
+            setTimeout(()=> galleryItems[0].setAttribute("data-ready", "true"), 1000);
+        }
+
+        // 6. Cinematic 3D Tilt Cards (Vanilla Matrix calculations)
+        if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+            const cards = document.querySelectorAll('.tilt-card');
+            cards.forEach(card => {
+                const inner = card.querySelector('.card-inner');
+                
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left; // x position within the element.
+                    const y = e.clientY - rect.top;  // y position within the element.
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = ((y - centerY) / centerY) * -10; // Max rotation 10deg
+                    const rotateY = ((x - centerX) / centerX) * 10;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                    // Add inverse shine/movement to inner
+                    inner.style.transform = `translateZ(40px) translateX(${rotateY * -0.5}px) translateY(${rotateX * 0.5}px)`;
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                    inner.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+                    inner.style.transform = `translateZ(30px) translateX(0px) translateY(0px)`;
+                    
+                    setTimeout(() => {
+                        card.style.transition = '';
+                        inner.style.transition = 'transform 0.1s linear';
+                    }, 500);
+                });
+            });
+        }
+
+        // 7. Process Timeline (Color Morphing)
+        if (!prefersReducedMotion) {
+            const processSection = document.querySelector('.process-section');
+            const items = document.querySelectorAll('.process-item');
+
+            // Toggle body theme on enter
+            ScrollTrigger.create({
+                trigger: processSection,
+                start: "top 40%",
+                end: "bottom 40%",
+                onEnter: () => document.body.classList.add('theme-invert'),
+                onLeaveBack: () => document.body.classList.remove('theme-invert'),
+                onEnterBack: () => document.body.classList.add('theme-invert'),
+                onLeave: () => document.body.classList.remove('theme-invert'),
+            });
+
+            // Highlight steps
+            items.forEach((item, i) => {
+                ScrollTrigger.create({
+                    trigger: item,
+                    start: "top center",
+                    end: "bottom center",
+                    onEnter: () => item.classList.add('active'),
+                    onLeaveBack: () => item.classList.remove('active'),
+                });
+            });
+        }
+
+    </script>
+</body>
+</html>
